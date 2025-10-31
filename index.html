@@ -1,0 +1,232 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>I'm Sorry — A Heartfelt Apology</title>
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --accent:#ff6b81; --muted:#98a0b3; --glass: rgba(255,255,255,0.04);
+      --glass-2: rgba(255,255,255,0.02);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;color:#e6eef8;background:linear-gradient(135deg,#071027 0%, #0f1724 60%);}
+    main{min-height:100vh;display:grid;place-items:center;padding:32px}.card{
+  width:920px;max-width:96%;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:18px;padding:28px;box-shadow:0 10px 30px rgba(2,6,23,0.6);display:grid;grid-template-columns:1fr 420px;gap:22px;align-items:center;backdrop-filter: blur(6px);
+}
+
+header h1{margin:0;font-size:28px;letter-spacing:-0.5px}
+header p{margin:6px 0 0;color:var(--muted)}
+
+.left{padding-right:6px}
+.message-box{margin-top:14px;background:var(--glass);padding:18px;border-radius:12px;min-height:220px;display:flex;flex-direction:column;justify-content:space-between}
+
+.typed{font-size:18px;line-height:1.5}
+.small-note{color:var(--muted);font-size:13px;margin-top:10px}
+
+.buttons{display:flex;gap:10px;margin-top:14px}
+.btn{border:0;padding:10px 14px;border-radius:10px;font-weight:600;cursor:pointer}
+.btn-primary{background:linear-gradient(90deg,var(--accent),#ff947e);color:white;box-shadow:0 6px 18px rgba(255,107,129,0.12)}
+.btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted)}
+
+.right{display:flex;flex-direction:column;align-items:center;padding:10px}
+.profile-card{width:100%;background:var(--card);border-radius:12px;padding:18px;text-align:center}
+.heart{font-size:64px;line-height:1;margin-bottom:6px;transform-origin:center center}
+.profile-card p{margin:8px 0 0;color:var(--muted)}
+
+.apology-variants{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+.variant{background:var(--glass-2);padding:10px;border-radius:8px;font-size:14px}
+
+.personalize{margin-top:12px;display:grid;gap:8px}
+input[type=text],textarea{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit}
+textarea{min-height:80px;resize:vertical}
+
+.accept-btn{margin-top:12px;padding:12px 14px;border-radius:12px;background:linear-gradient(90deg,#7af0d1,#57b8ff);border:0;font-weight:700;cursor:pointer}
+
+footer{margin-top:14px;color:var(--muted);font-size:13px;text-align:center}
+
+/* Confetti containers */
+.confetti{position:fixed;left:0;top:0;right:0;bottom:0;pointer-events:none;overflow:hidden}
+
+/* small hearts animation */
+.floating-heart{position:absolute;font-size:18px;opacity:0.9;transform:translateY(0);animation:floatUp 4s linear infinite}
+@keyframes floatUp{0%{transform:translateY(0) scale(0.7);opacity:0.8}100%{transform:translateY(-260px) scale(1.1);opacity:0}}
+
+/* responsive */
+@media (max-width:880px){.card{grid-template-columns:1fr;padding:18px}.right{order:2}.left{order:1}}
+
+  </style>
+</head>
+<body>
+<main>
+  <div class="card" role="main">
+    <div class="left">
+      <header>
+        <h1>Hey — I messed up. I'm sorry.</h1>
+        <p>I built this for you because words felt small. Pick a message, personalize it, and send from the heart.</p>
+      </header><div class="message-box" aria-live="polite">
+    <div>
+      <div class="typed" id="typed">Choose a line on the right — I'll help say it beautifully.</div>
+      <div class="small-note">Tip: Add her name and one memory you both share — it makes an apology feel real.</div>
+    </div>
+
+    <div>
+      <div class="buttons">
+        <button class="btn btn-primary" id="sendBtn">Send Apology</button>
+        <button class="btn btn-ghost" id="playBtn">Play Comforting Tone</button>
+        <button class="btn btn-ghost" id="resetBtn">Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="personalize">
+    <input id="herName" type="text" placeholder="Her name (optional)" />
+    <input id="yourName" type="text" placeholder="Your name (optional)" />
+    <textarea id="memory" placeholder="A shared memory (optional) — e.g. 'the rain that day by the lake' "></textarea>
+  </div>
+
+  <footer>Made with sincerity. No tricks — just words and feelings.</footer>
+</div>
+
+<aside class="right">
+  <div class="profile-card">
+    <div class="heart" id="bigHeart">❤️</div>
+    <p>Choose an apology style — click to preview and personalize</p>
+
+    <div class="apology-variants" id="variants">
+      <!-- variants inserted by JS -->
+    </div>
+
+  </div>
+
+  <button class="accept-btn" id="acceptBtn">I hope you'll accept this</button>
+</aside>
+
+  </div>
+</main><div class="confetti" id="confetti"></div><script>
+// Apology variants
+const variants = [
+  "I’m truly sorry for hurting you. I never meant to make you feel this way.",
+  "I take responsibility for my actions. You didn’t deserve that — please forgive me.",
+  "No excuses, just regret. I miss the way we were and I want to make things right.",
+  "If I could turn back time I would — but I can only promise to learn and do better.",
+  "You mean the world to me. I’m sorry I acted without thinking about your feelings.",
+  "I’m sorry for breaking your trust. I’ll earn it back with actions, not words.",
+  "I was wrong. I understand now and I want to fix what I broke together.",
+  "I miss your smile. I’m sorry for making it fade. Can I try to bring it back?"
+];
+
+const variantsContainer = document.getElementById('variants');
+const typed = document.getElementById('typed');
+const herNameInput = document.getElementById('herName');
+const yourNameInput = document.getElementById('yourName');
+const memoryInput = document.getElementById('memory');
+const sendBtn = document.getElementById('sendBtn');
+const playBtn = document.getElementById('playBtn');
+const resetBtn = document.getElementById('resetBtn');
+const acceptBtn = document.getElementById('acceptBtn');
+const bigHeart = document.getElementById('bigHeart');
+
+// populate variants
+variants.forEach((v, i) =>{
+  const el = document.createElement('div');
+  el.className = 'variant';
+  el.tabIndex = 0;
+  el.textContent = v;
+  el.addEventListener('click', ()=> previewVariant(v));
+  el.addEventListener('keydown', (e)=>{ if(e.key==='Enter') previewVariant(v)});
+  variantsContainer.appendChild(el);
+});
+
+function previewVariant(text){
+  const name = herNameInput.value.trim();
+  const memory = memoryInput.value.trim();
+  let composed = text;
+  if(name) composed = `${name}, ` + composed.charAt(0).toLowerCase() + composed.slice(1);
+  if(memory) composed += ` I still remember ${memory}.`;
+  typeText(composed);
+}
+
+// typing effect
+let typingTimer;
+function typeText(str){
+  clearInterval(typingTimer);
+  typed.textContent = '';
+  let i=0;
+  typingTimer = setInterval(()=>{
+    typed.textContent += str.charAt(i);
+    i++;
+    if(i>str.length){ clearInterval(typingTimer); }
+  },18);
+}
+
+// send — shows a modal-like confetti + final message
+sendBtn.addEventListener('click', ()=>{
+  const name = herNameInput.value.trim();
+  const your = yourNameInput.value.trim();
+  const final = typed.textContent || 'I am really sorry.';
+  showConfetti();
+  playGentle();
+  typed.textContent = final + ' \n\n— ' + (your || 'Someone who cares');
+});
+
+// play comforting tone (short)
+let toneAudio;
+playBtn.addEventListener('click', ()=>{
+  if(!toneAudio){
+    // generate a simple tone using WebAudio
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = 'sine'; o.frequency.value = 440; g.gain.value = 0.0001;
+    o.connect(g); g.connect(ctx.destination);
+    o.start();
+    // ramp up gently
+    g.gain.linearRampToValueAtTime(0.02, ctx.currentTime + 0.25);
+    g.gain.linearRampToValueAtTime(0.0001, ctx.currentTime + 2.2);
+    o.stop(ctx.currentTime + 2.25);
+    toneAudio = true;
+  }
+});
+
+// reset
+resetBtn.addEventListener('click', ()=>{ herNameInput.value=''; yourNameInput.value=''; memoryInput.value=''; typed.textContent='Choose a line on the right — I\'ll help say it beautifully.'; });
+
+// accept button: gentle animation and message
+acceptBtn.addEventListener('click', ()=>{
+  bigHeart.style.transform = 'scale(1.25) rotate(-10deg)';
+  setTimeout(()=> bigHeart.style.transform='scale(1) rotate(0deg)',900);
+  typeText("Thank you for reading. I know I don't deserve it yet — I'll keep proving myself.");
+  showConfetti();
+});
+
+// confetti — simple particle hearts
+function showConfetti(){
+  const container = document.getElementById('confetti');
+  for(let i=0;i<36;i++){
+    const el = document.createElement('div');
+    el.className='floating-heart';
+    el.style.left = Math.random()*100 + '%';
+    el.style.top = (60 + Math.random()*30) + '%';
+    el.style.fontSize = (12 + Math.random()*30)+'px';
+    el.style.opacity = Math.random()*0.9+0.2;
+    el.textContent = ['❤️','💌','🌸','✨'][Math.floor(Math.random()*4)];
+    container.appendChild(el);
+    setTimeout(()=> el.remove(),4200);
+  }
+}
+
+// keyboard shortcut: press 'A' to auto-fill a sincere message
+window.addEventListener('keydown',(e)=>{
+  if(e.key.toLowerCase()==='a'){
+    const auto = "I realize how my choices hurt you. I'm so sorry. Can we talk and try again?";
+    previewVariant(auto);
+  }
+});
+
+// small accessibility: focus first variant
+const firstVariant = document.querySelector('.variant'); if(firstVariant) firstVariant.focus();
+
+</script></body>
+</html>
